@@ -1,12 +1,10 @@
-// 编辑器的配置文件
 {
   "compilerOptions": {
-    // 路径映射
     "paths": {
       "@/*": [
         "./src/*"
       ],
-      "@/scss/*": [
+      "@scss/*": [
         "./src/assets/style/*"
       ]
     }
