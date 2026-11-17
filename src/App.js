@@ -1,6 +1,10 @@
+import { Button } from 'antd-mobile'
+
 const App = () => {
   return (
-    <div>Hi guys, come on!</div>
+    <div>Hi guys, come on!
+      <Button color="primary">Button</Button>
+    </div>
   )
 }
 
