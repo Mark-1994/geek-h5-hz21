@@ -4,12 +4,16 @@ import Input from '@/components/Input'
 import { useFormik } from 'formik'
 import * as Yup from 'yup'
 import classNames from 'classnames'
+import { useDispatch } from 'react-redux'
+import { sendCode } from '@/store/modules/login'
+import { Toast } from 'antd-mobile'
 
 const Login = () => {
-  const { values: { mobile, code }, handleSubmit, handleChange, errors, handleBlur, touched, isValid } = useFormik({
+  const dispatch = useDispatch()
+  const { values: { mobile, code }, handleSubmit, handleChange, errors, handleBlur, touched, isValid, setTouched } = useFormik({
     initialValues: {
       mobile: '',
-      code: ''
+      code: '246810'
     },
     onSubmit: values => {
       console.log(values)
@@ -33,6 +37,26 @@ const Login = () => {
       code: Yup.string().required('验证码不能为空')
     })
   })
+  const onExtraClick = async () => {
+    if (!/^1[3-9]\d{9}$/.test(mobile)) {
+      setTouched({ mobile: true })
+      return
+    }
+    try {
+      await dispatch(sendCode(mobile))
+      Toast.show({
+        icon: 'success',
+        content: '验证码已发送',
+        duration: 1500
+      })
+    } catch (error) {
+      Toast.show({
+        icon: 'fail',
+        content: error.response?.data.message || error.message,
+        duration: 1500
+      })
+    }
+  }
   return (
     <div className={styles.root}>
       <NavBar>登录</NavBar>
@@ -44,7 +68,7 @@ const Login = () => {
             {touched.mobile && errors.mobile && <div className="validate">{errors.mobile}</div>}
           </div>
           <div className="input-item">
-            <Input extra="获取验证码" placeholder="请输入验证码" value={code} onChange={handleChange} name="code" autoComplete="off" onBlur={handleBlur} maxLength={6} />
+            <Input extra="获取验证码" placeholder="请输入验证码" value={code} onChange={handleChange} name="code" autoComplete="off" onBlur={handleBlur} maxLength={6} onExtraClick={onExtraClick} />
             {touched.code && errors.code && <div className="validate">{errors.code}</div>}
           </div>
           <button type="submit" className={classNames('login-btn', { disabled: !isValid })} disabled={!isValid}>登录</button>

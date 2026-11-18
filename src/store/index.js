@@ -1,9 +1,9 @@
 import { configureStore } from '@reduxjs/toolkit'
-import useReducer from './modules/user'
+import loginReducer from './modules/login'
 
 const store = configureStore({
   reducer: {
-    user: useReducer
+    login: loginReducer
   }
 })
 
