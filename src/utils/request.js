@@ -1,5 +1,6 @@
 import axios from 'axios'
 import { Toast } from 'antd-mobile'
+import { hasToken, getTokenInfo } from '@/utils/storage'
 
 const instance = axios.create({
   baseURL: 'https://geek.itheima.net/v1_0',
@@ -7,6 +8,9 @@ const instance = axios.create({
 })
 
 instance.interceptors.request.use(config => {
+  if (hasToken()) {
+    config.headers.Authorization = `Bearer ${getTokenInfo().token}`
+  }
   return config
 }, error => Promise.reject(error))
 

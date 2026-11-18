@@ -1,6 +1,6 @@
 const Home = () => {
   return (
-    <div className="home">Home</div>
+    <div>Home</div>
   )
 }
 

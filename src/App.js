@@ -2,7 +2,11 @@ import React, { Suspense } from 'react'
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import '@/App.scss'
 const Login = React.lazy(() => import('@/pages/Login'))
+const Layout = React.lazy(() => import('@/pages/Layout'))
 const Home = React.lazy(() => import('@/pages/Home'))
+const Question = React.lazy(() => import('@/pages/Question'))
+const Video = React.lazy(() => import('@/pages/Video'))
+const Profile = React.lazy(() => import('@/pages/Profile'))
 
 const App = () => {
   return (
@@ -11,9 +15,14 @@ const App = () => {
       <div className="app">
         <Suspense fallback={<div>loading...</div>}>
           <Routes>
-            <Route path="/" element={<Navigate to="/home" replace />} />
+            <Route path="/home" element={<Layout />}>
+              <Route index element={<Home />} />
+              <Route path="question" element={<Question />} />
+              <Route path="video" element={<Video />} />
+              <Route path="profile" element={<Profile />} />
+            </Route>
             <Route path="/login" element={<Login />} />
-            <Route path="/home" element={<Home />} />
+            <Route path="/" element={<Navigate to="/home" replace />} />
             <Route path="*" element={<div>404 页面不存在</div>} />
           </Routes>
         </Suspense>
