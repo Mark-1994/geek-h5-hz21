@@ -40,11 +40,11 @@ const Login = () => {
         <h3>短信登陆</h3>
         <form onSubmit={handleSubmit}>
           <div className="input-item">
-            <Input placeholder="请输入手机号" value={mobile} onChange={handleChange} name="mobile" autoComplete="off" onBlur={handleBlur} />
+            <Input placeholder="请输入手机号" value={mobile} onChange={handleChange} name="mobile" autoComplete="off" onBlur={handleBlur} maxLength={11} />
             {touched.mobile && errors.mobile && <div className="validate">{errors.mobile}</div>}
           </div>
           <div className="input-item">
-            <Input extra="获取验证码" placeholder="请输入验证码" value={code} onChange={handleChange} name="code" autoComplete="off" onBlur={handleBlur} />
+            <Input extra="获取验证码" placeholder="请输入验证码" value={code} onChange={handleChange} name="code" autoComplete="off" onBlur={handleBlur} maxLength={6} />
             {touched.code && errors.code && <div className="validate">{errors.code}</div>}
           </div>
           <button type="submit" className={classNames('login-btn', { disabled: !isValid })} disabled={!isValid}>登录</button>
