@@ -7,12 +7,14 @@ import classNames from 'classnames'
 import { useDispatch } from 'react-redux'
 import { sendCode } from '@/store/modules/login'
 import { Toast } from 'antd-mobile'
+import { useState } from 'react'
 
 const Login = () => {
+  const [time, setTime] = useState(0)
   const dispatch = useDispatch()
   const { values: { mobile, code }, handleSubmit, handleChange, errors, handleBlur, touched, isValid, setTouched } = useFormik({
     initialValues: {
-      mobile: '',
+      mobile: '13911111111',
       code: '246810'
     },
     onSubmit: values => {
@@ -38,6 +40,7 @@ const Login = () => {
     })
   })
   const onExtraClick = async () => {
+    if (time > 0) return
     if (!/^1[3-9]\d{9}$/.test(mobile)) {
       setTouched({ mobile: true })
       return
@@ -49,6 +52,13 @@ const Login = () => {
         content: '验证码已发送',
         duration: 1500
       })
+      setTime(60)
+      let timeId = setInterval(() => {
+        setTime((data) => {
+          if (data === 1) clearInterval(timeId)
+          return data - 1
+        })
+      }, 1000)
     } catch (error) {
       Toast.show({
         icon: 'fail',
@@ -68,7 +78,7 @@ const Login = () => {
             {touched.mobile && errors.mobile && <div className="validate">{errors.mobile}</div>}
           </div>
           <div className="input-item">
-            <Input extra="获取验证码" placeholder="请输入验证码" value={code} onChange={handleChange} name="code" autoComplete="off" onBlur={handleBlur} maxLength={6} onExtraClick={onExtraClick} />
+            <Input extra={time === 0 ? '获取验证码' : `${time}s后获取`} placeholder="请输入验证码" value={code} onChange={handleChange} name="code" autoComplete="off" onBlur={handleBlur} maxLength={6} onExtraClick={onExtraClick} />
             {touched.code && errors.code && <div className="validate">{errors.code}</div>}
           </div>
           <button type="submit" className={classNames('login-btn', { disabled: !isValid })} disabled={!isValid}>登录</button>
