@@ -3,9 +3,10 @@ import styles from './index.module.scss'
 import Input from '@/components/Input'
 import { useFormik } from 'formik'
 import * as Yup from 'yup'
+import classNames from 'classnames'
 
 const Login = () => {
-  const { values: { mobile, code }, handleSubmit, handleChange, errors, handleBlur, touched } = useFormik({
+  const { values: { mobile, code }, handleSubmit, handleChange, errors, handleBlur, touched, isValid } = useFormik({
     initialValues: {
       mobile: '',
       code: ''
@@ -46,7 +47,7 @@ const Login = () => {
             <Input extra="获取验证码" placeholder="请输入验证码" value={code} onChange={handleChange} name="code" autoComplete="off" onBlur={handleBlur} />
             {touched.code && errors.code && <div className="validate">{errors.code}</div>}
           </div>
-          <button type="submit" className="login-btn">登录</button>
+          <button type="submit" className={classNames('login-btn', { disabled: !isValid })} disabled={!isValid}>登录</button>
         </form>
       </div>
     </div>
