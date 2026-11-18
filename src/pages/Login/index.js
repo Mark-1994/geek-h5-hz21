@@ -2,6 +2,7 @@ import NavBar from '@/components/NavBar'
 import styles from './index.module.scss'
 import Input from '@/components/Input'
 import { useFormik } from 'formik'
+import * as Yup from 'yup'
 
 const Login = () => {
   const { values: { mobile, code }, handleSubmit, handleChange, errors, handleBlur, touched } = useFormik({
@@ -12,18 +13,24 @@ const Login = () => {
     onSubmit: values => {
       console.log(values)
     },
-    validate: values => {
-      const errors = {}
-      if (!values.mobile) {
-        errors.mobile = '手机号不能为空'
-      } else if (!/^1[3456789]\d{9}$/.test(values.mobile)) {
-        errors.mobile = '请输入正确的手机号'
-      }
-      if (!values.code) {
-        errors.code = '验证码不能为空'
-      }
-      return errors
-    }
+    // 表单校验方式一：自定义表单验证
+    // validate: values => {
+    //   const errors = {}
+    //   if (!values.mobile) {
+    //     errors.mobile = '手机号不能为空'
+    //   } else if (!/^1[3456789]\d{9}$/.test(values.mobile)) {
+    //     errors.mobile = '请输入正确的手机号'
+    //   }
+    //   if (!values.code) {
+    //     errors.code = '验证码不能为空'
+    //   }
+    //   return errors
+    // },
+    // 表单校验方式二：使用 Yup 验证
+    validationSchema: Yup.object({
+      mobile: Yup.string().required('手机号不能为空').matches(/^1[3456789]\d{9}$/, '请输入正确的手机号'),
+      code: Yup.string().required('验证码不能为空')
+    })
   })
   return (
     <div className={styles.root}>
