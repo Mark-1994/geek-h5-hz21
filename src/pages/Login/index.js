@@ -5,11 +5,13 @@ import { useFormik } from 'formik'
 import * as Yup from 'yup'
 import classNames from 'classnames'
 import { useDispatch } from 'react-redux'
-import { sendCode } from '@/store/modules/login'
+import { sendCode, login } from '@/store/modules/login'
 import { Toast } from 'antd-mobile'
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 const Login = () => {
+  const navigate = useNavigate()
   const [time, setTime] = useState(0)
   const dispatch = useDispatch()
   const { values: { mobile, code }, handleSubmit, handleChange, errors, handleBlur, touched, isValid, setTouched } = useFormik({
@@ -17,8 +19,14 @@ const Login = () => {
       mobile: '13911111111',
       code: '246810'
     },
-    onSubmit: values => {
-      console.log(values)
+    onSubmit: async values => {
+      await dispatch(login(values))
+      Toast.show({
+        icon: 'success',
+        content: '登录成功',
+        duration: 1500
+      })
+      navigate('/home')
     },
     // 表单校验方式一：自定义表单验证
     // validate: values => {
@@ -45,27 +53,19 @@ const Login = () => {
       setTouched({ mobile: true })
       return
     }
-    try {
-      await dispatch(sendCode(mobile))
-      Toast.show({
-        icon: 'success',
-        content: '验证码已发送',
-        duration: 1500
+    await dispatch(sendCode(mobile))
+    Toast.show({
+      icon: 'success',
+      content: '验证码已发送',
+      duration: 1500
+    })
+    setTime(60)
+    let timeId = setInterval(() => {
+      setTime((data) => {
+        if (data === 1) clearInterval(timeId)
+        return data - 1
       })
-      setTime(60)
-      let timeId = setInterval(() => {
-        setTime((data) => {
-          if (data === 1) clearInterval(timeId)
-          return data - 1
-        })
-      }, 1000)
-    } catch (error) {
-      Toast.show({
-        icon: 'fail',
-        content: error.response?.data.message || error.message,
-        duration: 1500
-      })
-    }
+    }, 1000)
   }
   return (
     <div className={styles.root}>

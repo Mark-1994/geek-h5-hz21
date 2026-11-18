@@ -25,5 +25,10 @@ module.exports = {
         }
       }
     }
+  },
+  devServer: {
+    client: {
+      overlay: false // 关闭错误遮罩层
+    }
   }
 }
