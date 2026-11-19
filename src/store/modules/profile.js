@@ -43,5 +43,17 @@ const getProfile = () => {
   }
 }
 
-export { getUser, getProfile }
+// 修改用户信息
+const updateProfile = (data) => {
+  return async (dispatch) => {
+    await request({
+      method: 'patch',
+      url: '/user/profile',
+      data
+    })
+    dispatch(getProfile())
+  }
+}
+
+export { getUser, getProfile, updateProfile }
 export default profileReducer

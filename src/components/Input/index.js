@@ -1,9 +1,14 @@
 import styles from './index.module.scss'
 import classNames from 'classnames'
+import { useEffect, useRef } from 'react'
 
 const Input = ({ extra, onExtraClick, className, ...rest }) => {
+  const inputRef = useRef(null)
+  useEffect(() => {
+    inputRef.current.focus()
+  }, [])
   return <div className={styles.root}>
-    <input className={classNames('input', className)} {...rest} />
+    <input ref={inputRef} className={classNames('input', className)} {...rest} />
     {extra && <div className="extra" onClick={onExtraClick}>{ extra }</div>}
   </div>
 }
