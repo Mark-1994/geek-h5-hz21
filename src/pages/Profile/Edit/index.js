@@ -13,6 +13,7 @@ import { getProfile, updateProfile, updatePhoto } from '@/store/modules/profile'
 import classNames from 'classnames'
 import EditInput from '@/pages/Profile/Edit/components/EditInput'
 import EditList from '@/pages/Profile/Edit/components/EditList'
+import dayjs from 'dayjs'
 
 const { Item } = List
 const Edit = () => {
@@ -92,6 +93,9 @@ const Edit = () => {
     })
     onClose()
   }
+  const onBirthChange = (e) => {
+    onCommit('birthday', dayjs(e).format('YYYY-MM-DD'))
+  }
   return (
     <div className={styles.root}>
       <NavBar>个人信息</NavBar>
@@ -112,7 +116,7 @@ const Edit = () => {
           <Item arrowIcon extra={profile.gender === 0 ? '男' : '女'} onClick={() => setListOpen(data => ({ ...data, visible: true, type: 'gender'}))}>性别</Item>
           <Item arrowIcon extra={profile.birthday} onClick={() => setVisible(true)}>
             生日
-            <DatePicker visible={visible} value={new Date(profile.birthday)} onClose={() => setVisible(false)} min={new Date(new Date().setFullYear(new Date().getFullYear() - 100))} max={new Date()}></DatePicker>
+            <DatePicker visible={visible} value={new Date(profile.birthday)} onClose={() => setVisible(false)} min={new Date(new Date().setFullYear(new Date().getFullYear() - 100))} max={new Date()} title="选择生日" onConfirm={onBirthChange}></DatePicker>
           </Item>
         </List>
       </div>
