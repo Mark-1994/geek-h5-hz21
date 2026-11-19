@@ -5,6 +5,7 @@ import {
   DatePicker,
   Popup,
   Toast,
+  Modal,
   // Avatar
  } from 'antd-mobile'
 import { useState, useEffect, useRef } from 'react'
@@ -14,9 +15,12 @@ import classNames from 'classnames'
 import EditInput from '@/pages/Profile/Edit/components/EditInput'
 import EditList from '@/pages/Profile/Edit/components/EditList'
 import dayjs from 'dayjs'
+import { logout } from '@/store/modules/login'
+import { useNavigate } from 'react-router-dom'
 
 const { Item } = List
 const Edit = () => {
+  const navigation = useNavigate()
   const fileRef = useRef(null)
   // 日期选择弹窗
   const [visible, setVisible] = useState(false)
@@ -96,6 +100,21 @@ const Edit = () => {
   const onBirthChange = (e) => {
     onCommit('birthday', dayjs(e).format('YYYY-MM-DD'))
   }
+  const logoutFn = async () => {
+    Modal.confirm({
+      title: '温馨提示',
+      content: '你确定要退出吗',
+      onConfirm: () => {
+        dispatch(logout())
+        navigation('/login')
+        Toast.show({
+          type: 'success',
+          content: '退出成功',
+          duration: 1500
+        })
+      }
+    })
+  }
   return (
     <div className={styles.root}>
       <NavBar>个人信息</NavBar>
@@ -122,7 +141,7 @@ const Edit = () => {
       </div>
       <input type="file" hidden ref={fileRef} style={{ display: 'none' }} onChange={onFileChange} />
       <div className="logout">
-        <button className="btn">
+        <button className="btn" onClick={logoutFn}>
           退出登录
         </button>
       </div>

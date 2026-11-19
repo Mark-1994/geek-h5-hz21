@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import request from '@/utils/request'
-import { setTokenInfo, getTokenInfo } from '@/utils/storage'
+import { setTokenInfo, getTokenInfo, removeTokenInfo } from '@/utils/storage'
 
 const loginStore = createSlice({
   name: 'login',
@@ -12,11 +12,15 @@ const loginStore = createSlice({
     saveToken(state, { payload }) {
       state.token = payload.token
       state.refresh_token = payload.refresh_token
+    },
+    clearToken(state) {
+      state.token = ''
+      state.refresh_token = ''
     }
   }
 })
 
-const { saveToken } = loginStore.actions
+const { saveToken, clearToken } = loginStore.actions
 const useReducer = loginStore.reducer
 
 const sendCode = (mobile) => {
@@ -45,9 +49,21 @@ const login = (data) => {
   }
 }
 
+/**
+ * 退出
+ * @returns 
+ */
+const logout = () => {
+  return async (dispatch) => {
+    removeTokenInfo()
+    dispatch(clearToken())
+  }
+}
+
 export {
   sendCode,
   login,
-  saveToken
+  saveToken,
+  logout
 }
 export default useReducer
