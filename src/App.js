@@ -7,6 +7,7 @@ const Home = React.lazy(() => import('@/pages/Home'))
 const Question = React.lazy(() => import('@/pages/Question'))
 const Video = React.lazy(() => import('@/pages/Video'))
 const Profile = React.lazy(() => import('@/pages/Profile'))
+const ProfileEdit = React.lazy(() => import('@/pages/Profile/Edit'))
 
 const App = () => {
   return (
@@ -22,6 +23,7 @@ const App = () => {
               <Route path="profile" element={<Profile />} />
             </Route>
             <Route path="/login" element={<Login />} />
+            <Route path="/profile/edit" element={<ProfileEdit />} />
             <Route path="/" element={<Navigate to="/home" replace />} />
             <Route path="*" element={<div>404 页面不存在</div>} />
           </Routes>

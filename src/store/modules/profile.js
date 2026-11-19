@@ -4,17 +4,21 @@ import request from '@/utils/request'
 const profileStore = createSlice({
   name: 'profile',
   initialState: {
-    user: {}
+    user: {},
+    profile: {}
   },
   reducers: {
     // 保存用户信息
     saveUser(state, action) {
       state.user = action.payload
+    },
+    saveProfile(state, action) {
+      state.profile = action.payload
     }
   }
 })
 
-const { saveUser } = profileStore.actions
+const { saveUser, saveProfile } = profileStore.actions
 const profileReducer = profileStore.reducer
 
 /**
@@ -30,5 +34,14 @@ const getUser = () => {
   }
 }
 
-export { getUser }
+const getProfile = () => {
+  return async (dispatch) => {
+    const res = await request({
+      url: '/user/profile'
+    })
+    dispatch(saveProfile(res.data))
+  }
+}
+
+export { getUser, getProfile }
 export default profileReducer
