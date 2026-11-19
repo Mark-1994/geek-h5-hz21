@@ -55,5 +55,16 @@ const updateProfile = (data) => {
   }
 }
 
-export { getUser, getProfile, updateProfile }
+const updatePhoto = (fd) => {
+  return async dispatch => {
+    await request({
+      method: 'patch',
+      url: '/user/photo',
+      data: fd
+    })
+    dispatch(getProfile())
+  }
+}
+
+export { getUser, getProfile, updateProfile, updatePhoto }
 export default profileReducer
