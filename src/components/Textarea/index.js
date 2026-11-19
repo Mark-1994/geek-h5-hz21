@@ -2,12 +2,13 @@ import styles from './index.module.scss'
 import classNames from 'classnames'
 import { useState, useEffect, useRef } from 'react'
 
-const Textarea = ({ maxLength = 100, className, ...rest }) => {
+const Textarea = ({ maxLength = 100, className, autoFocus, ...rest }) => {
   const inputRef = useRef(null)
   useEffect(() => {
+    if (!autoFocus) return
     inputRef.current.focus()
     inputRef.current.setSelectionRange(-1, -1)
-  }, [])
+  }, [autoFocus])
   const [value, setValue] = useState(rest.value || '')
   const onChange = (e) => {
     setValue(e.target.value)

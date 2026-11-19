@@ -15,7 +15,7 @@ const EditInput = ({ onClose, type, onCommit }) => {
       <div className="content">
         <h3>{type}</h3>
         {
-          type === '昵称' ? <Input value={value} placeholder="请输入昵称" className="input-wrap" onChange={e => setValue(e.target.value)} /> : <Textarea value={value} maxLength={200} placeholder="请输入简介" onChange={e => setValue(e.target.value)} />
+          type === '昵称' ? <Input value={value} placeholder="请输入昵称" className="input-wrap" onChange={e => setValue(e.target.value)} autoFocus /> : <Textarea value={value} maxLength={200} placeholder="请输入简介" onChange={e => setValue(e.target.value)} autoFocus />
         }
       </div>
     </div>
