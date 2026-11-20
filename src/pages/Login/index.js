@@ -27,7 +27,7 @@ const Login = () => {
         content: '登录成功',
         duration: 1500
       })
-      const from = location.state?.from?.pathname || '/home'
+      const from = location.state?.from || '/home'
       navigate(from, { replace: true })
     },
     // 表单校验方式一：自定义表单验证

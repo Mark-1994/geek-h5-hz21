@@ -8,7 +8,7 @@ const AuthRoute = ({ children }) => {
   const location = useLocation()
   if (!hasToken()) {
     // 记录来源页面，登录成功后跳转回来源页面
-    return <Navigate to="/login" state={{ from: location }} replace />
+    return <Navigate to="/login" state={{ from: location.pathname }} replace />
   }
   return children
 }

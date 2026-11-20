@@ -1,6 +1,7 @@
-import React, { Suspense } from 'react'
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
+import React, { Suspense, useEffect } from 'react'
+import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom'
 import '@/App.scss'
+import { customNavigate } from '@/utils/history'
 
 const Login = React.lazy(() => import('@/pages/Login'))
 const Layout = React.lazy(() => import('@/pages/Layout'))
@@ -12,10 +13,26 @@ const ProfileEdit = React.lazy(() => import('@/pages/Profile/Edit'))
 const ProfileChat = React.lazy(() => import('@/pages/Profile/Chat'))
 const AuthRoute = React.lazy(() => import('@/components/AuthRoute'))
 
+// 1. 这是一个辅助组件，专门用来把 navigate 暴露出去
+const GlobalNavigateProvider = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    // 将 React Router 的 navigate 赋给全局对象
+    customNavigate.navigate = navigate;
+    customNavigate.location = location;
+  }, [navigate, location]);
+
+  return null;
+};
+
 const App = () => {
   return (
     // 声明式路由
     <Router>
+      {/* 2. 把注入组件放在 Router 内部 */}
+      <GlobalNavigateProvider />
       <div className="app">
         <Suspense fallback={<div>loading...</div>}>
           <Routes>
