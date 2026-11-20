@@ -8,10 +8,11 @@ import { useDispatch } from 'react-redux'
 import { sendCode, login } from '@/store/modules/login'
 import { Toast } from 'antd-mobile'
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 
 const Login = () => {
   const navigate = useNavigate()
+  const location = useLocation()
   const [time, setTime] = useState(0)
   const dispatch = useDispatch()
   const { values: { mobile, code }, handleSubmit, handleChange, errors, handleBlur, touched, isValid, setTouched } = useFormik({
@@ -26,7 +27,8 @@ const Login = () => {
         content: '登录成功',
         duration: 1500
       })
-      navigate('/home')
+      const from = location.state?.from?.pathname || '/home'
+      navigate(from, { replace: true })
     },
     // 表单校验方式一：自定义表单验证
     // validate: values => {
