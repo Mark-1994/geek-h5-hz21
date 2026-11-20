@@ -16,8 +16,8 @@ const Chat = () => {
   const { user } = useSelector(state => state.profile)
   const navigate = useNavigate()
   const [messageList, setMessageList] = useState([
-    { type: 'robot', text: 'Hi guys!' },
-    { type: 'user', text: '你好？' }
+    { type: 'robot', text: 'Hello guys! I am your AI assistant. How can I help you today?' },
+    { type: 'user', text: '你好，我想了解一下你有哪些功能？' }
   ])
   const [msg, setMsg] = useState('')
   useEffect(() => {
@@ -33,7 +33,7 @@ const Chat = () => {
     clientRef.current.on('connect', () => {
       setMessageList(data => ([
         ...data,
-        { type: 'robot', text: '欢迎来到极客时间' }
+        { type: 'robot', text: '我可以帮你解答问题、编写代码、撰写文案，或者只是陪你聊聊天。你可以直接在下方输入框向我提问。' }
       ]))
     })
     // 接收到消息
@@ -62,7 +62,7 @@ const Chat = () => {
     chatList.scrollTop = chatList.scrollHeight - chatList.offsetHeight
   }, [messageList])
   const onKeyUp = (e) => {
-    if (e.keyCode !== 13 || !msg ) return
+    if (e.keyCode !== 13 || !msg) return
     setMessageList(data => ([
       ...data,
       { type: 'user', text: msg }
