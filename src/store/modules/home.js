@@ -1,5 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import request from '@/utils/request'
+import { hasToken, getLocalChannels, setLocalChannels } from '@/utils/storage'
 
 const homeStore = createSlice({
   name: 'home',
@@ -18,8 +19,19 @@ const useReducer = homeStore.reducer
 
 const getUserChannels = () => {
   return async (dispatch) => {
-    const res = await request.get('/user/channels')
-    dispatch(setTabs(res.data.channels))
+    if (hasToken()) {
+      const res = await request.get('/user/channels')
+      dispatch(setTabs(res.data.channels))
+    } else {
+      const channels = getLocalChannels()
+      if (channels) {
+        dispatch(setTabs(channels))
+      } else {
+        const res = await request.get('/user/channels')
+        dispatch(setTabs(res.data.channels))
+        setLocalChannels(res.data.channels)
+      }
+    }
   }
 }
 
