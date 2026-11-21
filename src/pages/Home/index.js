@@ -1,29 +1,15 @@
 import styles from './index.module.scss'
 import Tabs from '@/components/Tabs'
+import { useDispatch, useSelector } from 'react-redux'
+import { getUserChannels } from '@/store/modules/home'
+import { useEffect } from 'react'
 
 const Home = () => {
-  const tabs = [
-    {
-      id: 1,
-      name: '热门'
-    },
-    {
-      id: 2,
-      name: '最新'
-    },
-    {
-      id: 3,
-      name: '推荐'
-    },
-    {
-      id: 4,
-      name: '关注'
-    },
-    {
-      id: 5,
-      name: '收藏'
-    }
-  ]
+  const dispatch = useDispatch()
+  const { tabs } = useSelector(state => state.home)
+  useEffect(() => {
+    dispatch(getUserChannels())
+  }, [dispatch])
   return (
     <div className={styles.root}>
       <Tabs tabs={tabs} />
