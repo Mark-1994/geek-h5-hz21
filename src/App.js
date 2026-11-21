@@ -11,6 +11,7 @@ const Video = React.lazy(() => import('@/pages/Video'))
 const Profile = React.lazy(() => import('@/pages/Profile'))
 const ProfileEdit = React.lazy(() => import('@/pages/Profile/Edit'))
 const ProfileChat = React.lazy(() => import('@/pages/Profile/Chat'))
+const NotFound = React.lazy(() => import('@/pages/NotFound'))
 const AuthRoute = React.lazy(() => import('@/components/AuthRoute'))
 
 // 1. 这是一个辅助组件，专门用来把 navigate 暴露出去
@@ -46,7 +47,7 @@ const App = () => {
             <Route path="/profile/edit" element={<AuthRoute><ProfileEdit /></AuthRoute>} />
             <Route path="/profile/chat" element={<AuthRoute><ProfileChat /></AuthRoute>} />
             <Route path="/" element={<Navigate to="/home" replace />} />
-            <Route path="*" element={<div>404 页面不存在</div>} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </div>
