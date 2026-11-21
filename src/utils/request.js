@@ -3,7 +3,7 @@ import { Toast } from 'antd-mobile'
 import { hasToken, getTokenInfo, setTokenInfo } from '@/utils/storage'
 import { customNavigate } from '@/utils/history'
 import store from '@/store'
-import { saveToken } from '@/store/modules/login'
+import { saveToken, logout } from '@/store/modules/login'
 
 const baseURL = 'https://geek.itheima.net/v1_0'
 const instance = axios.create({
@@ -46,6 +46,7 @@ instance.interceptors.response.use(response => {
           setTokenInfo(tokenInfo)
           return instance(error.config)
         } catch (err) {
+          store.dispatch(logout())
           customNavigate.navigate('/login', {
             state: { from: customNavigate.location.pathname }
           })
