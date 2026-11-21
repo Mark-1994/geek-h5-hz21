@@ -11,6 +11,7 @@ const Video = React.lazy(() => import('@/pages/Video'))
 const Profile = React.lazy(() => import('@/pages/Profile'))
 const ProfileEdit = React.lazy(() => import('@/pages/Profile/Edit'))
 const ProfileChat = React.lazy(() => import('@/pages/Profile/Chat'))
+const ProfileFeedback = React.lazy(() => import('@/pages/Profile/Feedback'))
 const NotFound = React.lazy(() => import('@/pages/NotFound'))
 const AuthRoute = React.lazy(() => import('@/components/AuthRoute'))
 
@@ -46,6 +47,7 @@ const App = () => {
             <Route path="/login" element={<Login />} />
             <Route path="/profile/edit" element={<AuthRoute><ProfileEdit /></AuthRoute>} />
             <Route path="/profile/chat" element={<AuthRoute><ProfileChat /></AuthRoute>} />
+            <Route path="/profile/feedback" element={<AuthRoute><ProfileFeedback /></AuthRoute>} />
             <Route path="/" element={<Navigate to="/home" replace />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
