@@ -8,6 +8,7 @@ import Channels from './components/Channels'
 import { Popup } from 'antd-mobile'
 
 const Home = () => {
+  const [active, setActive] = useState(0)
   const [open, setOpen] = useState(false)
   const dispatch = useDispatch()
   const { tabs } = useSelector(state => state.home)
@@ -20,14 +21,14 @@ const Home = () => {
   }
   return (
     <div className={styles.root}>
-      <Tabs tabs={tabs} />
+      <Tabs tabs={tabs} index={active} onChange={setActive} />
       {/* 频道 Tab 栏右侧的两个图标按钮：搜索、频道管理 */}
       <div className="tabs-opration">
         <Icon type="iconbtn_search" />
         <Icon type="iconbtn_channel" onClick={() => setOpen(true)} />
       </div>
       <Popup visible={open} position='left' closeOnMaskClick onClose={onClose} bodyStyle={{ width: '100%', height: '100%' }}>
-        { open && (<Channels onClose={onClose} />) }
+        { open && (<Channels onClose={onClose} tabActiveIndex={active} onChannelClick={setActive} />) }
       </Popup>
     </div>
   )

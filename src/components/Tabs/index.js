@@ -22,10 +22,12 @@ const Tabs = ({ index = 0, tabs = [], children, onChange }) => {
     setActiveIndex(index)
   }, [index])
 
+  // 当activeIndex发生了改变，修改线的位置以及tabBar中心的位置
   useEffect(() => {
     // TODO: 清理上一次的 animate
 
     const activeTab = navRef.current.children[activeIndex]
+    if (!activeTab) return // 防止 activeTab 为 undefined
 
     const activeTabWidth = activeTab.offsetWidth || 60
     // 注意：第一次获取 offsetLeft 值为 0 ，以后每次获取为 8

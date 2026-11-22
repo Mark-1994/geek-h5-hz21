@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux'
 // import { differenceBy } from 'lodash'
 import differenceBy from 'lodash/differenceBy'
 import { createSelector } from '@reduxjs/toolkit'
+import classNames from 'classnames'
 
 // 1. 基础选择器：分别取出 tabs 和 allChannels，避免返回新对象
 const selectTabs = (state) => state.home.tabs
@@ -59,8 +60,11 @@ const Channels = ({ tabActiveIndex, onClose, onChannelClick }) => {
 
           <div className="channel-list">
             {
-              tabs.map(item => (
-                <span key={item.id} className="channel-list-item">
+              tabs.map((item, index) => (
+                <span key={item.id} className={classNames('channel-list-item', { 'selected': tabActiveIndex === index })} onClick={() => {
+                  onChannelClick(index)
+                  onClose()
+                }}>
                   { item.name }
                   <Icon type="iconbtn_tag_close" />
                 </span>
