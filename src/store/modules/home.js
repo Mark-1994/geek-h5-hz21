@@ -16,10 +16,10 @@ const homeStore = createSlice({
     setAllChannels(state, action) {
       state.allChannels = action.payload
     },
-    setArticleList(state, { payload: { channelId, timestamp, list } }) {
+    setArticleList(state, { payload: { channelId, timestamp, list, loadMore } }) {
       state.articles[channelId] = {
         timestamp,
-        list
+        list: loadMore ? [...state.articles[channelId].list, ...list] : list
       }
     }
   }
@@ -86,7 +86,7 @@ const addChannel = (channel) => {
 }
 
 // 获取文章列表数据
-const getArticleList = (channelId, timestamp) => {
+const getArticleList = (channelId, timestamp, loadMore = false) => {
   return async (dispatch) => {
     const res = await request({
       method: 'get',
@@ -99,7 +99,8 @@ const getArticleList = (channelId, timestamp) => {
     dispatch(setArticleList({
       channelId,
       timestamp: res.data.pre_timestamp,
-      list: res.data.results
+      list: res.data.results,
+      loadMore
     }))
   }
 }
