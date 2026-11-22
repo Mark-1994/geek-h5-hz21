@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 import Icon from '@/components/Icon'
 import Channels from './components/Channels'
 import { Popup } from 'antd-mobile'
+import ArticleList from './components/ArticleList'
 
 const Home = () => {
   const [active, setActive] = useState(0)
@@ -21,7 +22,13 @@ const Home = () => {
   }
   return (
     <div className={styles.root}>
-      <Tabs tabs={tabs} index={active} onChange={setActive} />
+      <Tabs tabs={tabs} index={active} onChange={setActive}>
+        {
+          tabs.map(item => (
+            <ArticleList key={item.id} channelId={item.id} aid={tabs[active].id} />
+          ))
+        }
+      </Tabs>
       {/* 频道 Tab 栏右侧的两个图标按钮：搜索、频道管理 */}
       <div className="tabs-opration">
         <Icon type="iconbtn_search" />

@@ -6,7 +6,8 @@ const homeStore = createSlice({
   name: 'home',
   initialState: {
     tabs: [],
-    allChannels: []
+    allChannels: [],
+    articles: {}
   },
   reducers: {
     setTabs(state, action) {
@@ -14,11 +15,17 @@ const homeStore = createSlice({
     },
     setAllChannels(state, action) {
       state.allChannels = action.payload
+    },
+    setArticleList(state, { payload: { channelId, timestamp, list } }) {
+      state.articles[channelId] = {
+        timestamp,
+        list
+      }
     }
   }
 })
 
-const { setTabs, setAllChannels } = homeStore.actions
+const { setTabs, setAllChannels, setArticleList } = homeStore.actions
 const useReducer = homeStore.reducer
 
 const getUserChannels = () => {
@@ -78,10 +85,30 @@ const addChannel = (channel) => {
   }
 }
 
+// 获取文章列表数据
+const getArticleList = (channelId, timestamp) => {
+  return async (dispatch) => {
+    const res = await request({
+      method: 'get',
+      url: '/articles',
+      params: {
+        channel_id: channelId,
+        timestamp
+      }
+    })
+    dispatch(setArticleList({
+      channelId,
+      timestamp: res.data.pre_timestamp,
+      list: res.data.results
+    }))
+  }
+}
+
 export {
   getUserChannels,
   getAllChannels,
   delChannel,
-  addChannel
+  addChannel,
+  getArticleList
 }
 export default useReducer
