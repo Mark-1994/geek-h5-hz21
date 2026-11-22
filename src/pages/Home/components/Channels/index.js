@@ -5,6 +5,10 @@ import { useSelector } from 'react-redux'
 import differenceBy from 'lodash/differenceBy'
 import { createSelector } from '@reduxjs/toolkit'
 import classNames from 'classnames'
+import { useState } from 'react'
+import { useDispatch } from 'react-redux'
+import { delChannel, addChannel } from '@/store/modules/home'
+import { Toast } from 'antd-mobile'
 
 // 1. 基础选择器：分别取出 tabs 和 allChannels，避免返回新对象
 const selectTabs = (state) => state.home.tabs
@@ -37,6 +41,22 @@ const Channels = ({ tabActiveIndex, onClose, onChannelClick }) => {
   const tabs = useSelector(selectTabs)
   // 4. 读取计算后的推荐频道
   const recommendChannels = useSelector(selectRecommendChannels)
+  
+  const dispatch = useDispatch()
+  // 编辑状态
+  const [editing, setEditing] = useState(false)
+  const del = (item, index) => {
+    if (tabs.length <= 4) return Toast.show('频道至少保留4个')
+    dispatch(delChannel(item))
+    if (index < tabActiveIndex) {
+      onChannelClick(tabActiveIndex - 1)
+    } else if (index === tabActiveIndex) {
+      onChannelClick(0)
+    }
+  }
+  const add = (item) => {
+    dispatch(addChannel(item))
+  }
   return (
     <div className={styles.root}>
       {/* 顶部栏：带关闭按钮 */}
@@ -47,14 +67,14 @@ const Channels = ({ tabActiveIndex, onClose, onChannelClick }) => {
       {/* 频道列表 */}
       <div className="channel-content">
         {/* 当前已选择的频道列表 */}
-        <div className="channel-item edit">
+        <div className={classNames('channel-item', { edit: editing })}>
           <div className="channel-item-header">
             <span className="channel-item-title">我的频道</span>
             <span className="channel-item-title-extra">
-              点击删除频道
+              点击{ editing ? '删除' : '进入' }频道
             </span>
-            <span className="channel-item-edit">
-              保存
+            <span className="channel-item-edit" onClick={() => setEditing(!editing)}>
+              { editing ? '完成' : '编辑' }
             </span>
           </div>
 
@@ -62,11 +82,12 @@ const Channels = ({ tabActiveIndex, onClose, onChannelClick }) => {
             {
               tabs.map((item, index) => (
                 <span key={item.id} className={classNames('channel-list-item', { 'selected': tabActiveIndex === index })} onClick={() => {
+                  if (editing) return
                   onChannelClick(index)
                   onClose()
                 }}>
                   { item.name }
-                  <Icon type="iconbtn_tag_close" />
+                  { item.id !== 0 && (<Icon type="iconbtn_tag_close" onClick={() => del(item, index)} />) }
                 </span>
               ))
             }
@@ -82,7 +103,7 @@ const Channels = ({ tabActiveIndex, onClose, onChannelClick }) => {
           <div className="channel-list">
             {
               recommendChannels.map(item => (
-                <span key={item.id} className="channel-list-item">
+                <span key={item.id} className="channel-list-item" onClick={() => add(item)}>
                   + { item.name }
                 </span>
               ))

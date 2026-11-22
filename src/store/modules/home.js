@@ -47,8 +47,41 @@ const getAllChannels = () => {
   }
 }
 
+// 删除频道
+const delChannel = (channel) => {
+  return async (dispatch, getState) => {
+    const { tabs } = getState().home
+    const result = tabs.filter(item => item.id !== channel.id)
+    if (hasToken()) {
+      await request.delete(`/user/channels/${channel.id}`)
+      dispatch(setTabs(result))
+    } else {
+      dispatch(setTabs(result))
+      setLocalChannels(result)
+    }
+  }
+}
+
+// 添加频道
+const addChannel = (channel) => {
+  return async (dispatch, getState) => {
+    const { tabs } = getState().home
+    if (hasToken()) {
+      await request.patch('/user/channels', {
+        channels: [channel]
+      })
+      dispatch(setTabs([...tabs, channel]))
+    } else {
+      dispatch(setTabs([...tabs, channel]))
+      setLocalChannels([...tabs, channel])
+    }
+  }
+}
+
 export {
   getUserChannels,
-  getAllChannels
+  getAllChannels,
+  delChannel,
+  addChannel
 }
 export default useReducer
