@@ -4,6 +4,9 @@ import dayjs from 'dayjs'
 import 'dayjs/locale/zh-cn'
 import relativeTime from 'dayjs/plugin/relativeTime'
 import styles from './index.module.scss'
+import Img from '@/components/Img'
+import { useSelector, useDispatch } from 'react-redux'
+import { setMoreAction } from '@/store/modules/home'
 
 dayjs.locale('zh-cn')
 dayjs.extend(relativeTime)
@@ -27,6 +30,8 @@ const ArticleItem = ({
   commentCount,
   publishDate,
 }) => {
+  const dispatch = useDispatch()
+  const { token } = useSelector(state => state.login)
   return (
     <div className={styles.root}>
       <div className={classnames(
@@ -44,7 +49,7 @@ const ArticleItem = ({
             {coverImages.map((image, i) => {
               return (
                 <div className="article-img-wrapper" key={i}>
-                  <img src={image} alt="" />
+                  <Img src={image} alt="" />
                 </div>
               )
             })}
@@ -58,7 +63,7 @@ const ArticleItem = ({
         <span>{commentCount} 评论</span>
         <span>{dayjs().from(publishDate)}</span>
         <span className="close">
-          <Icon type="iconbtn_essay_close" />
+          { !!token && <Icon type="iconbtn_essay_close" onClick={() => dispatch(setMoreAction({ visible: true, articleId }))} /> }
         </span>
       </div>
     </div>

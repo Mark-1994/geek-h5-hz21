@@ -7,7 +7,11 @@ const homeStore = createSlice({
   initialState: {
     tabs: [],
     allChannels: [],
-    articles: {}
+    articles: {},
+    moreAction: {
+      visible: false,
+      articleId: ''
+    }
   },
   reducers: {
     setTabs(state, action) {
@@ -21,11 +25,14 @@ const homeStore = createSlice({
         timestamp,
         list: loadMore ? [...state.articles[channelId].list, ...list] : list
       }
+    },
+    setMoreAction(state, action) {
+      state.moreAction = action.payload
     }
   }
 })
 
-const { setTabs, setAllChannels, setArticleList } = homeStore.actions
+const { setTabs, setAllChannels, setArticleList, setMoreAction } = homeStore.actions
 const useReducer = homeStore.reducer
 
 const getUserChannels = () => {
@@ -105,11 +112,39 @@ const getArticleList = (channelId, timestamp, loadMore = false) => {
   }
 }
 
+const unLikeArticle = (articleId) => {
+  return async (dispatch) => {
+    await request({
+      method: 'post',
+      url: '/article/dislikes',
+      data: {
+        target: articleId
+      }
+    })
+  }
+}
+
+const reportArticle = (articleId, reportId) => {
+  return async (dispatch) => {
+    await request({
+      method: 'post',
+      url: '/article/reports',
+      data: {
+        target: articleId,
+        type: reportId
+      }
+    })
+  }
+}
+
 export {
   getUserChannels,
   getAllChannels,
   delChannel,
   addChannel,
-  getArticleList
+  getArticleList,
+  setMoreAction,
+  unLikeArticle,
+  reportArticle
 }
 export default useReducer

@@ -7,6 +7,7 @@ import Icon from '@/components/Icon'
 import Channels from './components/Channels'
 import { Popup } from 'antd-mobile'
 import ArticleList from './components/ArticleList'
+import MoreAction from './components/MoreAction'
 
 const Home = () => {
   const [active, setActive] = useState(0)
@@ -37,6 +38,7 @@ const Home = () => {
       <Popup visible={open} position='left' closeOnMaskClick onClose={onClose} bodyStyle={{ width: '100%', height: '100%' }}>
         { open && (<Channels onClose={onClose} tabActiveIndex={active} onChannelClick={setActive} />) }
       </Popup>
+      <MoreAction />
     </div>
   )
 }
