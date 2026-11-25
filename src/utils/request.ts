@@ -1,4 +1,4 @@
-import axios from 'axios'
+import axios, { AxiosError } from 'axios'
 import { Toast } from 'antd-mobile'
 import { hasToken, getTokenInfo, setTokenInfo } from '@/utils/storage'
 import { customNavigate } from '@/utils/history'
@@ -20,14 +20,14 @@ instance.interceptors.request.use(config => {
 
 instance.interceptors.response.use(response => {
   return response.data
-}, async (error) => {
+}, async (error: AxiosError<{ message: string }>) => {
   // 统一处理错误信息
   if (error.response) {
     if (error.response.status === 401) {
       const { refresh_token } = getTokenInfo()
       if (!refresh_token) {
-        customNavigate.navigate('/login', {
-          state: { from: customNavigate.location.pathname }
+        customNavigate.navigate?.('/login', {
+          state: { from: customNavigate.location?.pathname }
         })
       } else {
         try {
@@ -44,11 +44,11 @@ instance.interceptors.response.use(response => {
           }
           store.dispatch(saveToken(tokenInfo))
           setTokenInfo(tokenInfo)
-          return instance(error.config)
+          return instance(error.config!)
         } catch (err) {
           store.dispatch(logout())
-          customNavigate.navigate('/login', {
-            state: { from: customNavigate.location.pathname }
+          customNavigate.navigate?.('/login', {
+            state: { from: customNavigate.location?.pathname }
           })
         }
       }
