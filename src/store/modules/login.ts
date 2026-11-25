@@ -1,6 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit'
 import request from '@/utils/request'
 import { setTokenInfo, getTokenInfo, removeTokenInfo } from '@/utils/storage'
+import { Dispatch } from 'redux'
 
 const loginStore = createSlice({
   name: 'login',
@@ -23,8 +24,8 @@ const loginStore = createSlice({
 const { saveToken, clearToken } = loginStore.actions
 const useReducer = loginStore.reducer
 
-const sendCode = (mobile) => {
-  return async (dispatch) => {
+const sendCode = (mobile: string) => {
+  return async (dispatch: Dispatch) => {
     await request({
       url: `/sms/codes/${mobile}`,
       method: 'get'
@@ -37,8 +38,8 @@ const sendCode = (mobile) => {
  * @param {*} data 
  * @returns 
  */
-const login = (data) => {
-  return async (dispatch) => {
+const login = (data: { mobile: string, code: string }) => {
+  return async (dispatch: Dispatch) => {
     const res = await request({
       url: '/authorizations',
       method: 'post',
@@ -54,7 +55,7 @@ const login = (data) => {
  * @returns 
  */
 const logout = () => {
-  return async (dispatch) => {
+  return async (dispatch: Dispatch) => {
     removeTokenInfo()
     dispatch(clearToken())
   }

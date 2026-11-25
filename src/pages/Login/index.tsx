@@ -4,7 +4,8 @@ import Input from '@/components/Input'
 import { useFormik } from 'formik'
 import * as Yup from 'yup'
 import classNames from 'classnames'
-import { useDispatch } from 'react-redux'
+// import { useDispatch } from 'react-redux'
+import { useAppDispatch } from '@/store/hooks'
 import { sendCode, login } from '@/store/modules/login'
 import { Toast } from 'antd-mobile'
 import { useState } from 'react'
@@ -14,7 +15,8 @@ const Login = () => {
   const navigate = useNavigate()
   const location = useLocation()
   const [time, setTime] = useState(0)
-  const dispatch = useDispatch()
+  // const dispatch = useDispatch()
+  const dispatch = useAppDispatch()
   const { values: { mobile, code }, handleSubmit, handleChange, errors, handleBlur, touched, isValid, setTouched } = useFormik({
     initialValues: {
       mobile: '13911111111',

@@ -11,4 +11,8 @@ const store = configureStore({
   }
 })
 
+// 导出全局类型
+export type RootState = ReturnType<typeof store.getState>
+export type AppDispatch = typeof store.dispatch
+
 export default store
