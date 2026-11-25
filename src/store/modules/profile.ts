@@ -1,12 +1,35 @@
 import { createSlice } from '@reduxjs/toolkit'
 import request from '@/utils/request'
+import type { AppDispatch } from '../index'
 
+type User = {
+  id: string
+  name: string
+  photo: string
+  art_count: number
+  follow_count: number
+  fans_count: number
+  like_count: number
+}
+type Profile = {
+  id: string
+  photo: string
+  name: string
+  mobile: string
+  gender: string
+  birthday: string
+}
+type initType = {
+  user: User
+  profile: Profile
+}
+const initValue: initType = {
+  user: {},
+  profile: {}
+} as initType
 const profileStore = createSlice({
   name: 'profile',
-  initialState: {
-    user: {},
-    profile: {}
-  },
+  initialState: initValue,
   reducers: {
     // 保存用户信息
     saveUser(state, action) {
@@ -26,7 +49,7 @@ const profileReducer = profileStore.reducer
  * @returns Promise
  */
 const getUser = () => {
-  return async (dispatch) => {
+  return async (dispatch: AppDispatch) => {
     const res = await request({
       url: '/user'
     })
@@ -35,7 +58,7 @@ const getUser = () => {
 }
 
 const getProfile = () => {
-  return async (dispatch) => {
+  return async (dispatch: AppDispatch) => {
     const res = await request({
       url: '/user/profile'
     })
@@ -44,8 +67,8 @@ const getProfile = () => {
 }
 
 // 修改用户信息
-const updateProfile = (data) => {
-  return async (dispatch) => {
+const updateProfile = (data: Profile) => {
+  return async (dispatch: AppDispatch) => {
     await request({
       method: 'patch',
       url: '/user/profile',
@@ -55,8 +78,8 @@ const updateProfile = (data) => {
   }
 }
 
-const updatePhoto = (fd) => {
-  return async dispatch => {
+const updatePhoto = (fd: FormData) => {
+  return async (dispatch: AppDispatch) => {
     await request({
       method: 'patch',
       url: '/user/photo',
