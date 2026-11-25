@@ -8,8 +8,10 @@ import Channels from './components/Channels'
 import { Popup } from 'antd-mobile'
 import ArticleList from './components/ArticleList'
 import MoreAction from './components/MoreAction'
+import { useNavigate } from 'react-router-dom'
 
 const Home = () => {
+  const navigate = useNavigate()
   const [active, setActive] = useState(0)
   const [open, setOpen] = useState(false)
   const dispatch = useDispatch()
@@ -32,7 +34,7 @@ const Home = () => {
       </Tabs>
       {/* 频道 Tab 栏右侧的两个图标按钮：搜索、频道管理 */}
       <div className="tabs-opration">
-        <Icon type="iconbtn_search" />
+        <Icon type="iconbtn_search" onClick={() => navigate('/search')} />
         <Icon type="iconbtn_channel" onClick={() => setOpen(true)} />
       </div>
       <Popup visible={open} position='left' closeOnMaskClick onClose={onClose} bodyStyle={{ width: '100%', height: '100%' }}>
