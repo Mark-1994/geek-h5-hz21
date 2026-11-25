@@ -8,8 +8,8 @@ import { unstableSetRender } from 'antd-mobile'
 
 // antd-mobile v5 默认兼容 React 16 ~ 18 版本，该兼容弹窗（Toast/Dialog）的方式以及接口将在下一个 major 版本被移除
 unstableSetRender((node, container) => {
-  container._reactRoot ||= ReactDOM.createRoot(container);
-  const root = container._reactRoot;
+  (container as any)._reactRoot ||= ReactDOM.createRoot(container);
+  const root = (container as any)._reactRoot;
   root.render(node);
   return async () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
@@ -17,7 +17,7 @@ unstableSetRender((node, container) => {
   };
 })
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
+const root = ReactDOM.createRoot(document.getElementById('root')!);
 root.render(
   <React.StrictMode>
     <Provider store={store}>

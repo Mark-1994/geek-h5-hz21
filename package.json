@@ -49,9 +49,14 @@
   },
   "devDependencies": {
     "@craco/craco": "^7.1.0",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.7",
+    "@types/react": "^19.3.1",
+    "@types/react-dom": "^19.3.0",
     "customize-cra": "^1.0.0",
     "postcss-px-to-viewport-8-plugin": "^1.2.5",
     "react-app-rewired": "^2.2.1",
-    "sass": "^1.108.2"
+    "sass": "^1.108.2",
+    "typescript": "^6.0.3"
   }
 }
