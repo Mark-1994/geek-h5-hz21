@@ -5,7 +5,8 @@ import 'dayjs/locale/zh-cn'
 import relativeTime from 'dayjs/plugin/relativeTime'
 import styles from './index.module.scss'
 import Img from '@/components/Img'
-import { useSelector, useDispatch } from 'react-redux'
+import { useDispatch } from 'react-redux'
+import { useAppSelector } from '@/store/hooks'
 import { setMoreAction } from '@/store/modules/home'
 
 dayjs.locale('zh-cn')
@@ -21,6 +22,16 @@ dayjs.extend(relativeTime)
  * @param {Number} commentCount 回复数
  * @param {String} publishDate 发布日期
  */
+type Props = {
+  art_id: string,
+  coverType: number,
+  coverImages: string[],
+  title: string,
+  authorName: string,
+  commentCount: number,
+  publishDate: string,
+  isShow?: boolean
+}
 const ArticleItem = ({
   art_id: articleId,
   coverType,
@@ -29,9 +40,10 @@ const ArticleItem = ({
   authorName,
   commentCount,
   publishDate,
-}) => {
+  isShow = true
+}: Props) => {
   const dispatch = useDispatch()
-  const { token } = useSelector(state => state.login)
+  const { token } = useAppSelector(state => state.login)
   return (
     <div className={styles.root}>
       <div className={classnames(
@@ -63,7 +75,7 @@ const ArticleItem = ({
         <span>{commentCount} 评论</span>
         <span>{dayjs().from(publishDate)}</span>
         <span className="close">
-          { !!token && <Icon type="iconbtn_essay_close" onClick={() => dispatch(setMoreAction({ visible: true, articleId }))} /> }
+          { !!token && isShow && <Icon type="iconbtn_essay_close" onClick={() => dispatch(setMoreAction({ visible: true, articleId }))} /> }
         </span>
       </div>
     </div>

@@ -6,6 +6,7 @@ import styles from './index.module.scss'
 type Props = {
   src: string
   className?: string
+  alt?: string
 }
 /**
  * 拥有懒加载特性的图片组件

@@ -5,11 +5,14 @@ import { setLocalHistories, getLocalHistories, removeLocalHistories } from '@/ut
 
 type SearchType = {
   suggestions: string[]
-  histories: string[]
+  histories: string[],
+  result: Article[]
 }
 const initValue: SearchType = {
   suggestions: [],
-  histories: getLocalHistories()
+  histories: getLocalHistories(),
+  // 存放搜索的结果
+  result: []
 }
 const searchStore = createSlice({
   name: 'search',
@@ -29,11 +32,17 @@ const searchStore = createSlice({
     clearHistories(state) {
       removeLocalHistories()
       state.histories = []
+    },
+    saveResult(state, action) {
+      state.result = [...state.result, ...action.payload]
+    },
+    clearResult(state) {
+      state.result = []
     }
   }
 })
 
-const { saveSuggestions, clearSuggestions, addSearchList, clearHistories } = searchStore.actions
+const { saveSuggestions, clearSuggestions, addSearchList, clearHistories, saveResult, clearResult } = searchStore.actions
 const useReducer = searchStore.reducer
 
 type SuggestListRes = {
@@ -57,11 +66,45 @@ const getSuggestList = (keyword: string) => {
   }
 }
 
+type Article = {
+  art_id: string
+  title: string
+  aut_id: string
+  aut_name: string
+  comm_count: number
+  pubdate: string
+  cover: {
+    type: number
+    images: string[]
+  }
+}
+type ResultRes = {
+  page: number
+  per_page: number
+  results: Article[]
+  total_count: number
+}
+// 获取搜索结果数据
+const getSearchResult = (keyword: string, page: number = 1, per_page: number = 10) => {
+  return async (dispatch: Dispatch) => {
+    const res = await request.get<ResultRes>('/search', {
+      params: {
+        q: keyword,
+        page,
+        per_page
+      }
+    })
+    dispatch(saveResult(res.data.results))
+  }
+}
+
 export {
   saveSuggestions,
   getSuggestList,
   clearSuggestions,
   addSearchList,
-  clearHistories
+  clearHistories,
+  getSearchResult,
+  clearResult
 }
 export default useReducer
