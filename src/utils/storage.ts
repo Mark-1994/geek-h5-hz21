@@ -1,6 +1,7 @@
 // 用户 Token 的本地缓存键名
 const TOKEN_KEY = 'geek-itcast-21'
 const CHANNEL_KEY = 'geek-itcast-21-channel'
+const SEARCH_HIS_KEY = 'geek-itcast-21-search'
 
 /**
  * 从本地缓存中获取 Token 信息
@@ -57,4 +58,26 @@ export const getLocalChannels = (): Channels => {
  */
 export const removeLocalChannels = () => {
   localStorage.removeItem(CHANNEL_KEY)
+}
+
+/**
+ * 从缓存获取搜索历史关键字
+ */
+export const getLocalHistories = (): string[] => {
+  return JSON.parse(localStorage.getItem(SEARCH_HIS_KEY)!) || []
+}
+
+/**
+ * 将搜索历史关键字存入本地缓存
+ * @param {Array} histories 
+ */
+export const setLocalHistories = (histories: string[]) => {
+  localStorage.setItem(SEARCH_HIS_KEY, JSON.stringify(histories))
+}
+
+/**
+ * 删除本地缓存中的搜索历史关键字
+ */
+export const removeLocalHistories = () => {
+  localStorage.removeItem(SEARCH_HIS_KEY)
 }
