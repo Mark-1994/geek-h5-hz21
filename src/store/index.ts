@@ -3,13 +3,15 @@ import loginReducer from './modules/login'
 import profileReducer from './modules/profile'
 import homeReducer from './modules/home'
 import searchReducer from './modules/search'
+import articleReducer from './modules/article'
 
 const store = configureStore({
   reducer: {
     login: loginReducer,
     profile: profileReducer,
     home: homeReducer,
-    search: searchReducer
+    search: searchReducer,
+    article: articleReducer
   }
 })
 

@@ -8,6 +8,7 @@ import Img from '@/components/Img'
 import { useDispatch } from 'react-redux'
 import { useAppSelector } from '@/store/hooks'
 import { setMoreAction } from '@/store/modules/home'
+import { useNavigate } from 'react-router-dom'
 
 dayjs.locale('zh-cn')
 dayjs.extend(relativeTime)
@@ -44,8 +45,9 @@ const ArticleItem = ({
 }: Props) => {
   const dispatch = useDispatch()
   const { token } = useAppSelector(state => state.login)
+  const navigate = useNavigate()
   return (
-    <div className={styles.root}>
+    <div className={styles.root} onClick={() => navigate(`/article/${articleId}`)}>
       <div className={classnames(
         'article-content',
         coverType === 0 ? 'none-mt' : '',

@@ -16,6 +16,7 @@ const NotFound = React.lazy(() => import('@/pages/NotFound'))
 const AuthRoute = React.lazy(() => import('@/components/AuthRoute'))
 const Search = React.lazy(() => import('@/pages/Search'))
 const SearchResult = React.lazy(() => import('@/pages/Search/Result'))
+const Article = React.lazy(() => import('@/pages/Article'))
 
 // 1. 这是一个辅助组件，专门用来把 navigate 暴露出去
 const GlobalNavigateProvider = () => {
@@ -49,6 +50,7 @@ const App = () => {
             <Route path="/login" element={<Login />} />
             <Route path="/search" element={<Search />} />
             <Route path="/search/result" element={<SearchResult />} />
+            <Route path="/article/:id" element={<Article />} />
             <Route path="/profile/edit" element={<AuthRoute><ProfileEdit /></AuthRoute>} />
             <Route path="/profile/chat" element={<AuthRoute><ProfileChat /></AuthRoute>} />
             <Route path="/profile/feedback" element={<AuthRoute><ProfileFeedback /></AuthRoute>} />
