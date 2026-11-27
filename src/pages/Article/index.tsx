@@ -3,20 +3,24 @@ import NavBar from "@/components/NavBar"
 // import ContentLoader from "react-content-loader"
 import { useNavigate, useParams } from "react-router"
 import styles from './index.module.scss'
-import { useEffect } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
-import { getArticleDetail } from '@/store/modules/article'
+import { getArticleDetail, getCommentList, getMoreCommentList } from '@/store/modules/article'
 import classNames from 'classnames'
 import dayjs from 'dayjs'
 import DOMPurify from 'dompurify'
 import hljs from 'highlight.js'
 import 'highlight.js/styles/vs2015.css'
+import throttle from 'lodash/throttle'
+import NoComment from './components/NoComment'
+import CommentItem from './components/CommentItem'
+import { InfiniteScroll } from 'antd-mobile'
 
 const Article = () => {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
   const { id } = useParams()
-  const { detail } = useAppSelector(state => state.article)
+  const { detail, comment } = useAppSelector(state => state.article)
   useEffect(() => {
     if (id) dispatch(getArticleDetail(id))
   }, [dispatch, id])
@@ -28,12 +32,36 @@ const Article = () => {
       hljs.highlightElement(el as HTMLElement)
     })
   }, [detail])
+  const [isShowAuthor, setIsShowAuthor] = useState(false)
+  const authRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const onScroll = throttle(() => {
+      const rect = authRef.current?.getBoundingClientRect()!
+      if (rect.top <= 0) {
+        setIsShowAuthor(true)
+      } else {
+        setIsShowAuthor(false)
+      }
+    }, 300)
+    document.addEventListener('scroll', onScroll)
+    return () => {
+      document.removeEventListener('scroll', onScroll)
+    }
+  }, [])
+  useEffect(() => {
+    if (id) dispatch(getCommentList(id))
+  }, [dispatch, id])
+  const hasMore = comment.last_id !== comment.end_id
+  const loadMore = async () => {
+    if (id) await dispatch(getMoreCommentList(id, comment.last_id))
+  }
   return (
     <div className={styles.root}>
       <div className="root-wrapper">
 
         {/* 顶部导航栏 */}
         <NavBar
+          className="navBar"
           onLeftClick={() => navigate(-1)}
           extra={
             <span>
@@ -41,11 +69,13 @@ const Article = () => {
             </span>
           }
         >
-          <div className="nav-author">
-            <img src={''} alt="" />
-            <span className="name">{'张三'}</span>
-            <span className="follow">关注</span>
-          </div>
+          {isShowAuthor ? (<div className="nav-author">
+            <img src={detail.aut_photo} alt="" />
+            <span className="name">{detail.aut_name}</span>
+            <span className={classNames('follow', {
+              'followed': detail.is_followed
+            })}>{detail.is_followed ? '已关注' : '关注'}</span>
+          </div>) : ''}
         </NavBar>
 
         {false ? (
@@ -88,7 +118,7 @@ const Article = () => {
                     <span>{detail.comm_count} 评论</span>
                   </div>
 
-                  <div className="author">
+                  <div className="author" ref={authRef}>
                     <img src={detail.aut_photo} alt="" />
                     <span className="name">{detail.aut_name}</span>
                     <span className={classNames('follow', {
@@ -103,6 +133,18 @@ const Article = () => {
                   <div className="date">发布文章时间：{dayjs(detail.pubdate).format('YYYY-MM-DD')}</div>
                 </div>
 
+              </div>
+              <div className="comment">
+                <div className="comment-header">
+                  <span>全部评论（{detail.comm_count}）</span>
+                  <span>{detail.like_count} 点赞</span>
+                </div>
+                {
+                  detail.comm_count === 0 ? <NoComment /> : (
+                    comment.results?.map(item => <CommentItem key={item.com_id} {...item} />)
+                  )
+                }
+                <InfiniteScroll loadMore={loadMore} hasMore={hasMore} />
               </div>
             </div>
           </>

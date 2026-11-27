@@ -2,8 +2,14 @@
 
 .root {
   height: 100%;
-
+  padding-top: 46px;
   :global {
+    .navBar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 999;
+    }
     .root-wrapper {
       position: relative;
       display: flex;
@@ -43,7 +49,7 @@
 
     .wrapper {
       flex: 1;
-      overflow-y: auto;
+      // overflow-y: auto;
       background-color: #f7f8fa;
     }
 

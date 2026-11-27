@@ -1,8 +1,6 @@
 import Icon from '@/components/Icon'
 import classnames from 'classnames'
 import dayjs from 'dayjs'
-import 'dayjs/locale/zh-cn'
-import relativeTime from 'dayjs/plugin/relativeTime'
 import styles from './index.module.scss'
 import Img from '@/components/Img'
 import { useDispatch } from 'react-redux'
@@ -10,8 +8,7 @@ import { useAppSelector } from '@/store/hooks'
 import { setMoreAction } from '@/store/modules/home'
 import { useNavigate } from 'react-router-dom'
 
-dayjs.locale('zh-cn')
-dayjs.extend(relativeTime)
+
 
 /**
  * 文章列表项组件

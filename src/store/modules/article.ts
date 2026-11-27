@@ -18,10 +18,30 @@ type Detail = {
   like_count: number
 }
 type ArticleType = {
-  detail: Detail
+  detail: Detail,
+  comment: CommentType
+}
+type Comment = {
+  aut_id: string
+  aut_name: string
+  aut_photo: string
+  com_id: string
+  content: string
+  is_followed: boolean
+  is_liked: boolean
+  like_count: number
+  pubdate: string
+  reply_count: number
+}
+type CommentType = {
+  end_id: string
+  last_id: string
+  total_count: number
+  results: Comment[]
 }
 const initValue: ArticleType = {
-  detail: {}
+  detail: {},
+  comment: {}
 } as ArticleType
 const articleSlice = createSlice({
   name: 'article',
@@ -29,11 +49,17 @@ const articleSlice = createSlice({
   reducers: {
     saveDetail(state, action) {
       state.detail = action.payload
+    },
+    saveComment(state, action) {
+      state.comment = action.payload
+    },
+    saveMoreComment(state, action) {
+      state.comment = { ...action.payload, results: [...state.comment.results, ...action.payload.results]  }
     }
   }
 })
 
-const { saveDetail } = articleSlice.actions
+const { saveDetail, saveComment, saveMoreComment } = articleSlice.actions
 const useReducer = articleSlice.reducer
 
 const getArticleDetail = (id: string) => {
@@ -43,5 +69,30 @@ const getArticleDetail = (id: string) => {
   }
 }
 
-export { getArticleDetail }
+const getCommentList = (id: string) => {
+  return async (dispatch: Dispatch) => {
+    const res = await request.get('/comments', {
+      params: {
+        type: 'a',
+        source: id
+      }
+    })
+    dispatch(saveComment(res.data))
+  }
+}
+
+const getMoreCommentList = (id: string, offset: string) => {
+  return async (dispatch: Dispatch) => {
+    const res = await request.get('/comments', {
+      params: {
+        type: 'a',
+        source: id,
+        offset
+      }
+    })
+    dispatch(saveMoreComment(res.data))
+  }
+}
+
+export { getArticleDetail, getCommentList, getMoreCommentList }
 export default useReducer
