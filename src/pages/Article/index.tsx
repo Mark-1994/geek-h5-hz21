@@ -16,6 +16,7 @@ import NoComment from './components/NoComment'
 import CommentItem from './components/CommentItem'
 import { InfiniteScroll } from 'antd-mobile'
 import CommentFooter from './components/CommentFooter'
+import Sticky from '@/components/Sticky'
 
 const Article = () => {
   const dispatch = useAppDispatch()
@@ -27,7 +28,7 @@ const Article = () => {
   }, [dispatch, id])
   useEffect(() => {
     // 获取内容中所有的code标签
-    const codes = document.querySelectorAll('.dg-html code')
+    const codes = document.querySelectorAll('.dg-html pre > code')
     codes.forEach((el) => {
       // 让code进行高亮
       hljs.highlightElement(el as HTMLElement)
@@ -37,8 +38,8 @@ const Article = () => {
   const authRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const onScroll = throttle(() => {
-      const rect = authRef.current?.getBoundingClientRect()!
-      if (rect.top <= 0) {
+      const rect = authRef.current?.getBoundingClientRect()
+      if (rect && rect.top <= 0) {
         setIsShowAuthor(true)
       } else {
         setIsShowAuthor(false)
@@ -146,10 +147,12 @@ const Article = () => {
 
               </div>
               <div className="comment">
-                <div className="comment-header" ref={commentRef}>
-                  <span>全部评论（{detail.comm_count}）</span>
-                  <span>{detail.like_count} 点赞</span>
-                </div>
+                <Sticky offset={46}>
+                  <div className="comment-header" ref={commentRef}>
+                    <span>全部评论（{detail.comm_count}）</span>
+                    <span>{detail.like_count} 点赞</span>
+                  </div>
+                </Sticky>
                 {
                   detail.comm_count === 0 ? <NoComment /> : (
                     comment.results?.map(item => <CommentItem key={item.com_id} {...item} />)
