@@ -17,6 +17,8 @@ import CommentItem from './components/CommentItem'
 import { InfiniteScroll } from 'antd-mobile'
 import CommentFooter from './components/CommentFooter'
 import Sticky from '@/components/Sticky'
+import Share from './components/Share'
+import { Popup } from 'antd-mobile'
 
 const Article = () => {
   const dispatch = useAppDispatch()
@@ -67,6 +69,8 @@ const Article = () => {
     }
     isShowComment.current = !isShowComment.current
   }
+  const [share, setShare] = useState(false)
+  const onCloseShare = () => setShare(false)
   return (
     <div className={styles.root}>
       <div className="root-wrapper">
@@ -163,9 +167,11 @@ const Article = () => {
             </div>
           </>
         )}
-        <CommentFooter {...detail} onShowComment={onShowComment} />
+        <CommentFooter {...detail} onShowComment={onShowComment} onShare={() => setShare(true)} />
       </div>
-
+      <Popup visible={share} position="bottom" closeOnMaskClick onClose={onCloseShare}>
+        <Share onClose={onCloseShare} />
+      </Popup>
     </div>
   )
 }
