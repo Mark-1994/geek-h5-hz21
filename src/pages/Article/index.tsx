@@ -15,6 +15,7 @@ import throttle from 'lodash/throttle'
 import NoComment from './components/NoComment'
 import CommentItem from './components/CommentItem'
 import { InfiniteScroll } from 'antd-mobile'
+import CommentFooter from './components/CommentFooter'
 
 const Article = () => {
   const dispatch = useAppDispatch()
@@ -54,6 +55,16 @@ const Article = () => {
   const hasMore = comment.last_id !== comment.end_id
   const loadMore = async () => {
     if (id) await dispatch(getMoreCommentList(id, comment.last_id))
+  }
+  const commentRef = useRef<HTMLDivElement>(null)
+  const isShowComment = useRef(false)
+  const onShowComment = () => {
+    if (isShowComment.current) {
+      window.scrollTo(0, 0)
+    } else {
+      window.scrollTo(0, commentRef.current!.offsetTop)
+    }
+    isShowComment.current = !isShowComment.current
   }
   return (
     <div className={styles.root}>
@@ -135,7 +146,7 @@ const Article = () => {
 
               </div>
               <div className="comment">
-                <div className="comment-header">
+                <div className="comment-header" ref={commentRef}>
                   <span>全部评论（{detail.comm_count}）</span>
                   <span>{detail.like_count} 点赞</span>
                 </div>
@@ -149,6 +160,7 @@ const Article = () => {
             </div>
           </>
         )}
+        <CommentFooter {...detail} onShowComment={onShowComment} />
       </div>
 
     </div>

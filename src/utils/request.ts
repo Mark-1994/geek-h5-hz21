@@ -27,7 +27,8 @@ instance.interceptors.response.use(response => {
       const { refresh_token } = getTokenInfo()
       if (!refresh_token) {
         customNavigate.navigate?.('/login', {
-          state: { from: customNavigate.location?.pathname }
+          state: { from: customNavigate.location?.pathname },
+          replace: true
         })
       } else {
         try {
@@ -48,7 +49,8 @@ instance.interceptors.response.use(response => {
         } catch (err) {
           store.dispatch(logout())
           customNavigate.navigate?.('/login', {
-            state: { from: customNavigate.location?.pathname }
+            state: { from: customNavigate.location?.pathname },
+            replace: true
           })
         }
       }

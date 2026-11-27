@@ -1,6 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit'
 import request from '@/utils/request'
 import { Dispatch } from 'redux'
+import type { AppDispatch } from '../index'
 
 type Detail = {
   art_id: string
@@ -94,5 +95,32 @@ const getMoreCommentList = (id: string, offset: string) => {
   }
 }
 
-export { getArticleDetail, getCommentList, getMoreCommentList }
+const likeArticle = (id: string, attitude: number) => {
+  return async (dispatch: AppDispatch) => {
+    // 1: 已经点赞 -1: 没有点赞
+    if (attitude === 1) {
+      await request.delete(`/article/likings/${id}`)
+    } else if (attitude === -1) {
+      await request.post('/article/likings', {
+        target: id
+      })
+    }
+    await dispatch(getArticleDetail(id))
+  }
+}
+
+const collectArticle = (id: string, isCollected: boolean) => {
+  return async (dispatch: AppDispatch) => {
+    if (isCollected) {
+      await request.delete(`/article/collections/${id}`)
+    } else {
+      await request.post('/article/collections', {
+        target: id
+      })
+    }
+    await dispatch(getArticleDetail(id))
+  }
+}
+
+export { getArticleDetail, getCommentList, getMoreCommentList, likeArticle, collectArticle }
 export default useReducer
