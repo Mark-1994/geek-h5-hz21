@@ -32,7 +32,7 @@ const CommentFooter = ({
   comm_count: commentCount,
   attitude,
   is_collected: isCollected,
-  placeholder,
+  placeholder = '说点什么~',
   onComment,
   onShowComment,
   onShare,

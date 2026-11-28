@@ -16,9 +16,12 @@ import NoComment from './components/NoComment'
 import CommentItem from './components/CommentItem'
 import { InfiniteScroll } from 'antd-mobile'
 import CommentFooter from './components/CommentFooter'
-import Sticky from '@/components/Sticky'
+// import Sticky from '@/components/Sticky'
 import Share from './components/Share'
 import { Popup } from 'antd-mobile'
+import CommentInput from './components/CommentInput'
+import CommentReply from './components/CommentReply'
+import type { Comment } from '@/store/modules/article'
 
 const Article = () => {
   const dispatch = useAppDispatch()
@@ -38,6 +41,7 @@ const Article = () => {
   }, [detail])
   const [isShowAuthor, setIsShowAuthor] = useState(false)
   const authRef = useRef<HTMLDivElement>(null)
+  const wrapRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const onScroll = throttle(() => {
       const rect = authRef.current?.getBoundingClientRect()
@@ -47,9 +51,10 @@ const Article = () => {
         setIsShowAuthor(false)
       }
     }, 300)
-    document.addEventListener('scroll', onScroll)
+    const wrap = wrapRef.current!
+    wrap.addEventListener('scroll', onScroll)
     return () => {
-      document.removeEventListener('scroll', onScroll)
+      wrap.removeEventListener('scroll', onScroll)
     }
   }, [])
   useEffect(() => {
@@ -62,15 +67,40 @@ const Article = () => {
   const commentRef = useRef<HTMLDivElement>(null)
   const isShowComment = useRef(false)
   const onShowComment = () => {
+    const wrap = wrapRef.current!
     if (isShowComment.current) {
-      window.scrollTo(0, 0)
+      wrap.scrollTo(0, 0)
     } else {
-      window.scrollTo(0, commentRef.current!.offsetTop)
+      wrap.scrollTo(0, commentRef.current!.offsetTop - 46)
     }
     isShowComment.current = !isShowComment.current
   }
   const [share, setShare] = useState(false)
   const onCloseShare = () => setShare(false)
+  const [showComment, setShowComment] = useState({
+    visible: false
+  })
+  const onCloseComment = () => {
+    setShowComment(data => ({ ...data, visible: false }))
+  }
+  const [showReply, setShowReply] = useState({
+    // 是否可见
+    visible: false,
+    // 原始评论
+    originComment: {} as Comment
+  })
+  const closeReply = () => {
+    setShowReply(data => ({
+      visible: false,
+      originComment: {} as Comment
+    }))
+  }
+  const onOpenReply = (comment: Comment) => {
+    setShowReply(data => ({
+      visible: true,
+      originComment: comment
+    }))
+  }
   return (
     <div className={styles.root}>
       <div className="root-wrapper">
@@ -121,7 +151,7 @@ const Article = () => {
         ) : (
           // 数据加载完成后显示的实际界面
           <>
-            <div className="wrapper">
+            <div className="wrapper" ref={wrapRef}>
               <div className="article-wrapper">
 
                 {/* 文章描述信息栏 */}
@@ -151,15 +181,15 @@ const Article = () => {
 
               </div>
               <div className="comment">
-                <Sticky offset={46}>
+                {/* <Sticky offset={46}> */}
                   <div className="comment-header" ref={commentRef}>
                     <span>全部评论（{detail.comm_count}）</span>
                     <span>{detail.like_count} 点赞</span>
                   </div>
-                </Sticky>
+                {/* </Sticky> */}
                 {
                   detail.comm_count === 0 ? <NoComment /> : (
-                    comment.results?.map(item => <CommentItem key={item.com_id} {...item} />)
+                    comment.results?.map(item => <CommentItem key={item.com_id} {...item} onOpenReply={() => onOpenReply(item)} />)
                   )
                 }
                 <InfiniteScroll loadMore={loadMore} hasMore={hasMore} />
@@ -167,10 +197,18 @@ const Article = () => {
             </div>
           </>
         )}
-        <CommentFooter {...detail} onShowComment={onShowComment} onShare={() => setShare(true)} />
+        <CommentFooter {...detail} onShowComment={onShowComment} onShare={() => setShare(true)} onComment={() => setShowComment(data => ({ ...data, visible: true }))} />
       </div>
       <Popup visible={share} position="bottom" closeOnMaskClick onClose={onCloseShare}>
         <Share onClose={onCloseShare} />
+      </Popup>
+      {/* 添加评论的弹出层 */}
+      <Popup visible={showComment.visible} position="bottom" closeOnMaskClick onClose={onCloseComment} bodyStyle={{ width: '100%', height: '100%' }}>
+        { showComment.visible && <CommentInput onClose={onCloseComment} articleId={detail.art_id} /> }
+      </Popup>
+      {/* 回复评论的弹出层 */}
+      <Popup visible={showReply.visible} position="right" closeOnMaskClick onClose={closeReply} bodyStyle={{ width: '100%', height: '100%' }}>
+        { showReply.visible && <CommentReply onClose={closeReply} articleId={detail.art_id} originComment={showReply.originComment} /> }
       </Popup>
     </div>
   )

@@ -22,7 +22,7 @@ type ArticleType = {
   detail: Detail,
   comment: CommentType
 }
-type Comment = {
+export type Comment = {
   aut_id: string
   aut_name: string
   aut_photo: string
@@ -56,11 +56,31 @@ const articleSlice = createSlice({
     },
     saveMoreComment(state, action) {
       state.comment = { ...action.payload, results: [...state.comment.results, ...action.payload.results]  }
+    },
+    saveNewComment(state, action) {
+      state.comment = {
+        ...state.comment,
+        results: [action.payload, ...state.comment.results]
+      }
+    },
+    updateComment(state, action) {
+      state.comment = {
+        ...state.comment,
+        results: state.comment.results.map(item => {
+          if (item.com_id === action.payload.com_id) {
+            return {
+              ...action.payload
+            }
+          } else {
+            return item
+          }
+        })
+      }
     }
   }
 })
 
-const { saveDetail, saveComment, saveMoreComment } = articleSlice.actions
+const { saveDetail, saveComment, saveMoreComment, saveNewComment, updateComment } = articleSlice.actions
 const useReducer = articleSlice.reducer
 
 const getArticleDetail = (id: string) => {
@@ -122,5 +142,16 @@ const collectArticle = (id: string, isCollected: boolean) => {
   }
 }
 
-export { getArticleDetail, getCommentList, getMoreCommentList, likeArticle, collectArticle }
+const addComment = (articleId: string, content: string) => {
+  return async (dispatch: AppDispatch) => {
+    const res = await request.post('/comments', {
+      target: articleId,
+      content
+    })
+    dispatch(saveNewComment(res.data.new_obj))
+    dispatch(getArticleDetail(articleId))
+  }
+}
+
+export { getArticleDetail, getCommentList, getMoreCommentList, likeArticle, collectArticle, addComment, updateComment }
 export default useReducer
