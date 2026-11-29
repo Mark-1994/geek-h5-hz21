@@ -1,70 +1,91 @@
-# Getting Started with Create React App
+# 极客园 H5（geek-h5-hz21）
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+一款基于 React 19 的移动端 Web 应用（资讯/问答/视频/个人中心），使用 TypeScript 编写，采用 antd-mobile 组件库与 Redux Toolkit 状态管理。
 
-## Available Scripts
+> **项目预览地址**：[https://mark-1994.github.io/geek-h5-hz21/](https://mark-1994.github.io/geek-h5-hz21/)
+> **接口文档地址**：[https://geek.itheima.net/api.html](https://geek.itheima.net/api.html)
 
-In the project directory, you can run:
+## 技术栈
 
-### `npm start`
+| 类别 | 技术 |
+| --- | --- |
+| 核心框架 | React 19 + TypeScript |
+| 路由 | react-router-dom v7 |
+| 状态管理 | Redux Toolkit（@reduxjs/toolkit + react-redux） |
+| UI 组件库 | antd-mobile v5 |
+| 网络请求 | axios |
+| 表单 | formik + yup |
+| 样式 | Sass + postcss-px-to-viewport（移动端适配） |
+| 其他 | dayjs、lodash、classnames、dompurify、highlight.js、socket.io-client |
+| 构建工具 | Create React App + craco |
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 功能模块
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- **首页**：频道列表、文章信息流、下拉刷新/上拉加载更多
+- **文章详情**：文章内容渲染（代码高亮）、评论、点赞
+- **问答（Question）**
+- **视频（Video）**
+- **搜索（Search）**：搜索历史与搜索建议
+- **个人中心（Profile）**：个人信息编辑
+- **登录（Login）**：短信验证码登录，AuthRoute 路由鉴权
+- **404 页面（NotFound）**
 
-### `npm test`
+## 公共组件
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+`AuthRoute`、`Icon`、`Img`、`Input`、`Textarea`、`NavBar`、`Sticky`、`Tabs`、`KeepAlive`
 
-### `npm run build`
+## 项目结构
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```
+src/
+├── assets/        # 静态资源
+├── components/    # 公共组件
+├── pages/         # 页面模块（Home / Article / Question / Video / Search / Profile / Login / Layout / NotFound）
+├── store/         # Redux 状态管理
+├── utils/         # 工具函数（如 http 请求封装）
+├── App.tsx        # 根组件
+└── index.tsx      # 入口文件
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 快速开始
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 环境要求
 
-### `npm run eject`
+- Node.js ≥ 14
+- npm 或 yarn
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### 安装依赖
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm install
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### 启动开发服务
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm start
+```
 
-## Learn More
+在浏览器中打开 [http://localhost:3000](http://localhost:3000) 查看项目（建议使用浏览器移动端模拟模式预览）。
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### 构建生产版本
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+npm run build
+```
 
-### Code Splitting
+构建产物输出至 `build` 目录。
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### 运行测试
 
-### Analyzing the Bundle Size
+```bash
+npm test
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 部署
 
-### Making a Progressive Web App
+项目已配置 GitHub Pages 部署（`package.json` 中的 `homepage` 字段），执行构建后可将 `build` 目录发布至 `gh-pages` 分支。
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 许可证
 
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+[MIT](https://opensource.org/licenses/MIT)
