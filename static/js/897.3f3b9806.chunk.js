@@ -1,0 +1,2 @@
+"use strict";(globalThis.webpackChunkgeek_h5_hz21||=[]).push([[897],{3897(e,t,r){r.r(t);var a=r(7571),n=r(449),s=r(579);const h=({children:e})=>{const t=(0,a.zy)();return(0,n.y0)()?(0,s.jsx)(s.Fragment,{children:e}):(0,s.jsx)(a.C5,{to:"/login",state:{from:t.pathname},replace:!0})};r.d(t,["default",0,h])}}]);
+//# sourceMappingURL=897.3f3b9806.chunk.js.map
