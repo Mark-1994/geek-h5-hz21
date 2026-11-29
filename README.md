@@ -3,6 +3,7 @@
 一款基于 React 19 的移动端 Web 应用（资讯/问答/视频/个人中心），使用 TypeScript 编写，采用 antd-mobile 组件库与 Redux Toolkit 状态管理。
 
 > **项目预览地址**：[https://mark-1994.github.io/geek-h5-hz21/](https://mark-1994.github.io/geek-h5-hz21/)
+
 > **接口文档地址**：[https://geek.itheima.net/api.html](https://geek.itheima.net/api.html)
 
 ## 技术栈
