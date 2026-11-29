@@ -1,5 +1,5 @@
 import React, { Suspense, useEffect } from 'react'
-import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate, useLocation, Outlet } from 'react-router-dom'
+import { HashRouter as Router, Routes, Route, Navigate, useNavigate, useLocation, Outlet } from 'react-router-dom'
 import '@/App.scss'
 import { customNavigate } from '@/utils/history'
 import KeepAlive from '@/components/KeepAlive'
