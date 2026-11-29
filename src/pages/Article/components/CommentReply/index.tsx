@@ -3,7 +3,7 @@ import NoComment from '../NoComment'
 import http from '@/utils/request'
 import { Popup, InfiniteScroll } from 'antd-mobile'
 import {
-  // useEffect,
+  useEffect,
   useState
 } from 'react'
 import CommentFooter from '../CommentFooter'
@@ -41,23 +41,23 @@ const CommentReply = ({ originComment, articleId, onClose }: Props) => {
     id: originComment.com_id
   })
 
-  // useEffect(() => {
-  //   // 加载回复评论的列表数据
-  //   const loadData = async () => {
-  //     const res = await http.get('/comments', {
-  //       params: {
-  //         type: 'c',
-  //         source: originComment.com_id
-  //       }
-  //     })
-  //     setComment(res.data)
-  //   }
+  useEffect(() => {
+    // 加载回复评论的列表数据
+    const loadData = async () => {
+      const res = await http.get('/comments', {
+        params: {
+          type: 'c',
+          source: originComment.com_id
+        }
+      })
+      setComment(res.data)
+    }
 
-  //   // 只有当原评论数据的 com_id 字段有值才开始加载数据
-  //   if (originComment?.com_id) {
-  //     loadData()
-  //   }
-  // }, [originComment.com_id])
+    // 只有当原评论数据的 com_id 字段有值才开始加载数据
+    if (originComment?.com_id) {
+      loadData()
+    }
+  }, [originComment.com_id])
 
   // 展示评论窗口
   const onComment = () => {
@@ -136,7 +136,6 @@ const CommentReply = ({ originComment, articleId, onClose }: Props) => {
         {/* 回复评论的列表 */}
         <div className="reply-list">
           <div className="reply-header">全部回复</div>
-
           {comment?.results?.length === 0 ? (
             <NoComment />
           ) : (
